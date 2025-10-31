@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Education Forum Institute - Online Exam</title>
+
+<!-- html2canvas and jsPDF (CDN) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<style>
+  :root{
+    --primary:#0984e3;
+    --accent:#00b894;
+    --muted:#636e72;
+    --paper:#fffdfc;
+    --card-bg: linear-gradient(120deg,#f9f9f9,#f1f2f6);
+  }
+  body{
+    margin:0;
+    font-family:"Poppins",sans-serif;
+    background:linear-gradient(135deg,#74b9ff,#a29bfe,#00cec9);
+    color:#2d3436;
+  }
+  .wrap{width:94%;max-width:880px;margin:36px auto;}
+  .container{
+    background:#fff;
+    border-radius:14px;
+    padding:26px;
+    box-shadow:0 8px 30px rgba(0,0,0,0.15);
+    overflow:hidden;
+  }
+  .header{
+    text-align:center;
+    background:linear-gradient(90deg,#6c5ce7,#00b894,var(--primary));
+    color:#fff;
+    padding:18px;
+    border-radius:12px;
+    margin:-26px -26px 18px -26px;
+  }
+  .header h1{margin:0;font-size:22px;letter-spacing:0.6px}
+  h2{margin:6px 0 12px 0;text-align:center}
+  p.lead{text-align:center;margin:6px 0 20px 0;color:var(--muted)}
+  input[type="text"],input[type="password"]{
+    width:100%;padding:12px;border-radius:8px;border:1px solid #e3e6ea;
+    box-sizing:border-box;margin-bottom:12px;font-size:15px;
+  }
+  button{
+    display:inline-block;padding:11px 18px;border-radius:9px;border:0;cursor:pointer;
+    font-size:15px;color:#fff;background:var(--primary);transition:all .16s;
+  }
+  button.secondary{background:var(--accent)}
+  button:active{transform:translateY(1px)}
+  .hidden{display:none;}
+  ul.rules{padding-left:20px;margin:8px 0 16px 0;font-size:15px;line-height:1.7}
+  .exam-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+  .total-timer{font-weight:700;color:#e17055;text-align:center;min-width:120px}
+  .per-timer{font-weight:700;color:#e74c3c;text-align:right;min-width:64px}
+  .question-card{padding:18px;border-radius:10px;background:#f8f9fb;margin-top:8px}
+  .option{margin:10px 0;padding:12px;border-radius:8px;background:#fff;border:1px solid #eef1f4;cursor:pointer}
+  .option:hover{transform:translateY(-3px);background:#f1f4f8;}
+  .result-box{text-align:center;padding:20px;}
+  .certificate-wrapper{display:flex;justify-content:center;}
+  .certificate{
+    width:820px;background:var(--paper);padding:34px;border-radius:12px;position:relative;
+    border:6px double var(--primary);box-shadow:0 12px 40px rgba(0,0,0,0.12);
+    background-image:linear-gradient(120deg,rgba(255,255,255,0.8),rgba(250,250,250,0.95));
+  }
+  .certificate-inner{position:relative;padding:28px;background:var(--card-bg);border-radius:8px;}
+  .cert-top{display:flex;align-items:center;gap:18px;justify-content:space-between}
+  .cert-left{display:flex;gap:14px;align-items:center}
+  .cert-left img.logo{
+    width:84px;height:auto;border-radius:8px;background:#fff;padding:8px;
+    box-shadow:0 4px 14px rgba(0,0,0,.06)
+  }
+  .cert-title{font-size:26px;font-weight:700;color:#2d3436}
+  .cert-sub{color:var(--muted);margin-top:6px;font-size:15px}
+  .cert-body{margin-top:24px;text-align:center}
+  .cert-name{font-size:28px;font-weight:700;color:var(--primary);margin:12px 0}
+  .cert-score{font-size:18px;margin-top:12px}
+  .serial{position:absolute;top:14px;right:18px;font-size:12px;color:var(--muted)}
+  .exam-code{position:absolute;bottom:12px;right:18px;font-size:12px;color:var(--muted)}
+  .signature-row{display:flex;justify-content:space-between;margin-top:30px;align-items:flex-end;gap:12px}
+  .sig-block{text-align:center}
+  .sig-block img{
+    width:160px;height:auto;display:block;margin:0 auto;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+    transform:rotate(-2deg);
+  }
+  .sig-title{margin-top:6px;font-weight:700}
+  .cert-meta{margin-top:8px;font-size:13px;color:var(--muted)}
+  @media (max-width:920px){
+    .certificate{width:94%}
+    .cert-top{flex-direction:column;align-items:center;gap:10px}
+    .signature-row{flex-direction:column;gap:10px}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <!-- LOGIN PAGE -->
+  <div class="container" id="login-page">
+    <div class="header"><h1>EDUCATION FORUM INSTITUTE</h1></div>
+    <h2>English Grammar Online Test</h2>
+    <p class="lead">Topic: Present & Past Tense — ENGLISH TEACHER: LIPA MAM</p>
+    <input id="studentName" type="text" placeholder="Enter your full name" />
+    <input id="password" type="password" placeholder="Enter password " />
+    <div style="text-align:center; margin-top:8px">
+      <button id="proceedRulesBtn">Proceed to Rules & Instructions</button>
+    </div>
+  </div>
+
+  <!-- RULES PAGE -->
+  <div class="container hidden" id="rules-page">
+    <div class="header"><h1>EXAM RULES & INSTRUCTIONS</h1></div>
+    <ul class="rules">
+      <li>Total questions: <b>35</b>.</li>
+      <li>Time per question: <b>25 seconds</b>.</li>
+      <li>Once you move to next question, you cannot go back.</li>
+      <li>Each correct answer = 1 mark. No negative marking.</li>
+      <li>Do not refresh or close the browser during the exam.</li>
+      <li>After completing, your score and certificate will be shown.</li>
+    </ul>
+    <div style="text-align:center">
+      <button id="startBtn">Start Exam</button>
+    </div>
+  </div>
+
+  <!-- EXAM PAGE -->
+  <div class="container hidden" id="exam-page">
+    <div class="exam-top">
+      <div class="total-timer" id="totalTimer">Time Left: 15:00</div>
+      <div class="per-timer" id="timer">25</div>
+    </div>
+    <div class="question-card">
+      <h3 id="question-text"></h3>
+      <div id="options"></div>
+    </div>
+  </div>
+
+  <!-- RESULT PAGE -->
+  <div class="container hidden" id="result-page">
+    <div class="result-box">
+      <h2>Exam Completed!</h2>
+      <h3 id="score"></h3>
+      <div style="margin-top:16px">
+        <button id="getCertBtn" class="secondary">View Certificate</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CERTIFICATE PAGE -->
+  <div class="container hidden" id="certificate-page">
+    <div style="text-align:center; margin-bottom:10px">
+      <button id="downloadPdfBtn">Download Certificate as PDF</button>
+      <button onclick="window.print()" style="margin-left:10px">Print Certificate</button>
+    </div>
+
+    <div class="certificate-wrapper">
+      <div class="certificate" id="certificate-card">
+        <div class="serial" id="serial">Serial No: --</div>
+        <div class="certificate-inner">
+          <div class="cert-top">
+            <div class="cert-left">
+              <img id="logoImg" class="logo" src="logo.jpg" alt="logo">
+              <div>
+                <div class="cert-title">Education Forum Institute</div>
+                <div class="cert-sub">Certificate of Achievement</div>
+              </div>
+            </div>
+            <div style="text-align:right">
+              <div style="font-size:13px;color:var(--muted)">Awarded To</div>
+              <div style="font-size:14px;color:var(--muted);margin-top:6px" id="cert-meta-top"></div>
+            </div>
+          </div>
+
+          <div class="cert-body">
+            <p>This is to certify that</p>
+            <div id="cert-name" class="cert-name">Student Name</div>
+            <div class="cert-score" id="cert-score">Score: 0 / 35</div>
+            <div class="cert-meta" id="cert-date">Date: --</div>
+          </div>
+
+          <!-- SIGNATURES -->
+          <div class="signature-row">
+            <div class="sig-block">
+              <img id="sigLeft" src="dee1sign.png" alt="signature-left"/>
+              <div class="sig-title">DEEPAKA Sir</div>
+              <div style="font-size:13px;color:var(--muted)">Founder</div>
+            </div>
+            <div class="sig-block">
+              <img id="sigRight" src="sign2.png" alt="signature-right"/>
+              <div class="sig-title">LIPA Mam</div>
+              <div style="font-size:13px;color:var(--muted)">English Teacher</div>
+            </div>
+          </div>
+
+          <div class="exam-code" id="examCode">Exam Code: --</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const questions = [
+  {q:"I ____ to school every day.",a:"go",options:["go","went","gone","going"]},
+  {q:"She ____ her homework yesterday.",a:"did",options:["do","does","did","doing"]},
+  {q:"They ____ football on Sundays.",a:"play",options:["plays","played","play","playing"]},
+  {q:"He ____ to the park last evening.",a:"went",options:["go","goes","gone","went"]},
+  {q:"We ____ a movie last night.",a:"watched",options:["watch","watched","watching","watches"]},
+  {q:"The sun ____ in the east.",a:"rises",options:["rise","rises","rose","rising"]},
+  {q:"She ____ coffee every morning.",a:"drinks",options:["drink","drinks","drank","drinking"]},
+  {q:"They ____ to Delhi last year.",a:"traveled",options:["travel","travels","traveled","traveling"]},
+  {q:"He ____ his car yesterday.",a:"washed",options:["wash","washes","washing","washed"]},
+  {q:"The baby ____ when it is hungry.",a:"cries",options:["cry","cries","cried","crying"]},
+  {q:"I ____ a letter to my friend yesterday.",a:"wrote",options:["write","writes","writing","wrote"]},
+  {q:"We ____ lunch at 1 PM every day.",a:"have",options:["had","has","have","having"]},
+  {q:"He ____ English fluently.",a:"speaks",options:["speak","speaks","spoke","speaking"]},
+  {q:"They ____ a new car last month.",a:"bought",options:["buy","buys","bought","buying"]},
+  {q:"She ____ her book on the table.",a:"keeps",options:["keep","keeps","kept","keeping"]},
+  {q:"We ____ our grandparents last weekend.",a:"visited",options:["visit","visited","visiting","visits"]},
+  {q:"The dog ____ loudly at night.",a:"barks",options:["bark","barks","barked","barking"]},
+  {q:"I ____ my homework before dinner.",a:"finished",options:["finish","finishes","finished","finishing"]},
+  {q:"He ____ to music in his free time.",a:"listens",options:["listen","listens","listened","listening"]},
+  {q:"She ____ a beautiful picture yesterday.",a:"painted",options:["paint","paints","painted","painting"]},
+  {q:"They ____ to the market now.",a:"are going",options:["go","went","are going","gone"]},
+  {q:"He ____ late for school yesterday.",a:"was",options:["is","am","are","was"]},
+  {q:"We ____ a party every weekend.",a:"have",options:["has","had","have","having"]},
+  {q:"She ____ the door before leaving.",a:"closed",options:["close","closes","closed","closing"]},
+  {q:"I ____ my friend every day.",a:"see",options:["saw","seen","see","seeing"]},
+  {q:"He ____ his keys this morning.",a:"lost",options:["lose","loses","lost","losing"]},
+  {q:"We ____ our lessons yesterday.",a:"revised",options:["revise","revises","revised","revising"]},
+  {q:"She ____ breakfast at 8 AM.",a:"has",options:["have","has","had","having"]},
+  {q:"They ____ for the test last night.",a:"studied",options:["study","studies","studied","studying"]},
+  {q:"He ____ to the gym every day.",a:"goes",options:["go","goes","went","gone"]},
+  {q:"We ____ a picnic yesterday.",a:"enjoyed",options:["enjoy","enjoys","enjoyed","enjoying"]},
+  {q:"The teacher ____ us English.",a:"teaches",options:["teach","teaches","taught","teaching"]},
+  {q:"He ____ his lunch now.",a:"is eating",options:["eats","eat","is eating","ate"]},
+  {q:"They ____ the game last Sunday.",a:"won",options:["win","wins","won","winning"]},
+  {q:"I ____ my room every morning.",a:"clean",options:["cleans","clean","cleaned","cleaning"]}
+];
+
+let current=0,score=0,perQuestionTimer,totalTimer,student="";
+const PER_QUESTION=25;
+let totalTime=questions.length*PER_QUESTION;
+
+const loginPage=document.getElementById('login-page');
+const rulesPage=document.getElementById('rules-page');
+const examPage=document.getElementById('exam-page');
+const resultPage=document.getElementById('result-page');
+const certPage=document.getElementById('certificate-page');
+const totalTimerEl=document.getElementById('totalTimer');
+const timerEl=document.getElementById('timer');
+const questionText=document.getElementById('question-text');
+const optionsEl=document.getElementById('options');
+const scoreEl=document.getElementById('score');
+const certName=document.getElementById('cert-name');
+const certScore=document.getElementById('cert-score');
+const certDate=document.getElementById('cert-date');
+const serialEl=document.getElementById('serial');
+const examCodeEl=document.getElementById('examCode');
+
+document.getElementById('proceedRulesBtn').addEventListener('click',()=>{
+  const name=document.getElementById('studentName').value.trim();
+  const pass=document.getElementById('password').value.trim();
+  if(!name){alert('Please enter your name.');return;}
+  if(pass!=='1234'){alert('Incorrect password! Use 1234 for demo.');return;}
+  student=name;
+  document.getElementById('cert-meta-top').innerText=student;
+  loginPage.classList.add('hidden');
+  rulesPage.classList.remove('hidden');
+});
+
+document.getElementById('startBtn').addEventListener('click',()=>{
+  rulesPage.classList.add('hidden');
+  examPage.classList.remove('hidden');
+  current=0;score=0;
+  totalTime=questions.length*PER_QUESTION;
+  startTotalTimer();
+  loadQuestion();
+});
+
+function startTotalTimer(){
+  updateTotalTimer();
+  clearInterval(totalTimer);
+  totalTimer=setInterval(()=>{
+    totalTime--;
+    updateTotalTimer();
+    if(totalTime<=0){
+      clearInterval(totalTimer);
+      clearInterval(perQuestionTimer);
+      endExam();
+    }
+  },1000);
+}
+function updateTotalTimer(){
+  const mins=Math.floor(totalTime/60).toString().padStart(2,'0');
+  const secs=(totalTime%60).toString().padStart(2,'0');
+  totalTimerEl.textContent=`Time Left: ${mins}:${secs}`;
+}
+
+function loadQuestion(){
+  if(current>=questions.length){endExam();return;}
+  const q=questions[current];
+  questionText.textContent=`Q${current+1}. ${q.q}`;
+  optionsEl.innerHTML="";
+  q.options.forEach(opt=>{
+    const div=document.createElement('div');
+    div.className='option';
+    div.textContent=opt;
+    div.onclick=()=>selectOption(opt);
+    optionsEl.appendChild(div);
+  });
+  startPerQuestionTimer();
+}
+
+function startPerQuestionTimer(){
+  let time=PER_QUESTION;
+  timerEl.textContent=time;
+  clearInterval(perQuestionTimer);
+  perQuestionTimer=setInterval(()=>{
+    time--;
+    timerEl.textContent=time;
+    if(time<=0){clearInterval(perQuestionTimer);nextQuestion();}
+  },1000);
+}
+
+function selectOption(opt){
+  if(opt===questions[current].a)score++;
+  nextQuestion();
+}
+
+function nextQuestion(){
+  current++;
+  if(current<questions.length){loadQuestion();}
+  else{endExam();}
+}
+
+function endExam(){
+  clearInterval(perQuestionTimer);
+  clearInterval(totalTimer);
+  examPage.classList.add('hidden');
+  resultPage.classList.remove('hidden');
+  scoreEl.textContent=`Your Score: ${score} / ${questions.length}`;
+}
+
+document.getElementById('getCertBtn').addEventListener('click',()=>{
+  resultPage.classList.add('hidden');
+  certPage.classList.remove('hidden');
+  certName.textContent=student;
+  certScore.textContent=`Score: ${score} / ${questions.length}`;
+  certDate.textContent=`Date: ${new Date().toLocaleDateString()}`;
+  serialEl.textContent=`Serial No: EFIN-${Math.floor(Math.random()*90000+10000)}`;
+  examCodeEl.textContent=`Exam Code: ENG${new Date().getFullYear()}`;
+});
+
+document.getElementById('downloadPdfBtn').addEventListener('click',async()=>{
+  const { jsPDF } = window.jspdf;
+  const cert=document.getElementById('certificate-card');
+  const canvas=await html2canvas(cert,{scale:2});
+  const img=canvas.toDataURL('image/png');
+  const pdf=new jsPDF('landscape','pt','a4');
+  const width=pdf.internal.pageSize.getWidth();
+  const height=pdf.internal.pageSize.getHeight();
+  pdf.addImage(img,'PNG',0,0,width,height);
+  pdf.save(`${student}_Certificate.pdf`);
+});
+</script>
+
+</body>
+</html>
