@@ -102,8 +102,8 @@
   <!-- LOGIN PAGE -->
   <div class="container" id="login-page">
     <div class="header"><h1>EDUCATION FORUM INSTITUTE</h1></div>
-    <h2>English Grammar Online Test</h2>
-    <p class="lead">Topic: Present & Past Tense — ENGLISH TEACHER: LIPA MAM</p>
+    <h2>Statistics Online Test</h2>
+    <p class="lead">Topic: Mean, Median, Mode & Mean Deviation — STATISTICS TEACHER: LIPA MAM</p>
     <input id="studentName" type="text" placeholder="Enter your full name" />
     <input id="password" type="password" placeholder="Enter password " />
     <div style="text-align:center; margin-top:8px">
@@ -115,8 +115,8 @@
   <div class="container hidden" id="rules-page">
     <div class="header"><h1>EXAM RULES & INSTRUCTIONS</h1></div>
     <ul class="rules">
-      <li>Total questions: <b>35</b>.</li>
-      <li>Time per question: <b>25 seconds</b>.</li>
+      <li>Total questions: <b>25</b>.</li>
+      <li>Time per question: <b>2 minutes</b>.</li>
       <li>Once you move to next question, you cannot go back.</li>
       <li>Each correct answer = 1 mark. No negative marking.</li>
       <li>Do not refresh or close the browser during the exam.</li>
@@ -130,8 +130,8 @@
   <!-- EXAM PAGE -->
   <div class="container hidden" id="exam-page">
     <div class="exam-top">
-      <div class="total-timer" id="totalTimer">Time Left: 15:00</div>
-      <div class="per-timer" id="timer">25</div>
+      <div class="total-timer" id="totalTimer">Time Left: 50:00</div>
+      <div class="per-timer" id="timer">2:00</div>
     </div>
     <div class="question-card">
       <h3 id="question-text"></h3>
@@ -178,7 +178,7 @@
           <div class="cert-body">
             <p>This is to certify that</p>
             <div id="cert-name" class="cert-name">Student Name</div>
-            <div class="cert-score" id="cert-score">Score: 0 / 35</div>
+            <div class="cert-score" id="cert-score">Score: 0 / 25</div>
             <div class="cert-meta" id="cert-date">Date: --</div>
           </div>
 
@@ -192,7 +192,7 @@
             <div class="sig-block">
               <img id="sigRight" src="sign2.png" alt="signature-right"/>
               <div class="sig-title">LIPA Mam</div>
-              <div style="font-size:13px;color:var(--muted)">English Teacher</div>
+              <div style="font-size:13px;color:var(--muted)">Statistics Teacher</div>
             </div>
           </div>
 
@@ -205,45 +205,35 @@
 
 <script>
 const questions = [
-  {q:"I ____ to school every day.",a:"go",options:["go","went","gone","going"]},
-  {q:"She ____ her homework yesterday.",a:"did",options:["do","does","did","doing"]},
-  {q:"They ____ football on Sundays.",a:"play",options:["plays","played","play","playing"]},
-  {q:"He ____ to the park last evening.",a:"went",options:["go","goes","gone","went"]},
-  {q:"We ____ a movie last night.",a:"watched",options:["watch","watched","watching","watches"]},
-  {q:"The sun ____ in the east.",a:"rises",options:["rise","rises","rose","rising"]},
-  {q:"She ____ coffee every morning.",a:"drinks",options:["drink","drinks","drank","drinking"]},
-  {q:"They ____ to Delhi last year.",a:"traveled",options:["travel","travels","traveled","traveling"]},
-  {q:"He ____ his car yesterday.",a:"washed",options:["wash","washes","washing","washed"]},
-  {q:"The baby ____ when it is hungry.",a:"cries",options:["cry","cries","cried","crying"]},
-  {q:"I ____ a letter to my friend yesterday.",a:"wrote",options:["write","writes","writing","wrote"]},
-  {q:"We ____ lunch at 1 PM every day.",a:"have",options:["had","has","have","having"]},
-  {q:"He ____ English fluently.",a:"speaks",options:["speak","speaks","spoke","speaking"]},
-  {q:"They ____ a new car last month.",a:"bought",options:["buy","buys","bought","buying"]},
-  {q:"She ____ her book on the table.",a:"keeps",options:["keep","keeps","kept","keeping"]},
-  {q:"We ____ our grandparents last weekend.",a:"visited",options:["visit","visited","visiting","visits"]},
-  {q:"The dog ____ loudly at night.",a:"barks",options:["bark","barks","barked","barking"]},
-  {q:"I ____ my homework before dinner.",a:"finished",options:["finish","finishes","finished","finishing"]},
-  {q:"He ____ to music in his free time.",a:"listens",options:["listen","listens","listened","listening"]},
-  {q:"She ____ a beautiful picture yesterday.",a:"painted",options:["paint","paints","painted","painting"]},
-  {q:"They ____ to the market now.",a:"are going",options:["go","went","are going","gone"]},
-  {q:"He ____ late for school yesterday.",a:"was",options:["is","am","are","was"]},
-  {q:"We ____ a party every weekend.",a:"have",options:["has","had","have","having"]},
-  {q:"She ____ the door before leaving.",a:"closed",options:["close","closes","closed","closing"]},
-  {q:"I ____ my friend every day.",a:"see",options:["saw","seen","see","seeing"]},
-  {q:"He ____ his keys this morning.",a:"lost",options:["lose","loses","lost","losing"]},
-  {q:"We ____ our lessons yesterday.",a:"revised",options:["revise","revises","revised","revising"]},
-  {q:"She ____ breakfast at 8 AM.",a:"has",options:["have","has","had","having"]},
-  {q:"They ____ for the test last night.",a:"studied",options:["study","studies","studied","studying"]},
-  {q:"He ____ to the gym every day.",a:"goes",options:["go","goes","went","gone"]},
-  {q:"We ____ a picnic yesterday.",a:"enjoyed",options:["enjoy","enjoys","enjoyed","enjoying"]},
-  {q:"The teacher ____ us English.",a:"teaches",options:["teach","teaches","taught","teaching"]},
-  {q:"He ____ his lunch now.",a:"is eating",options:["eats","eat","is eating","ate"]},
-  {q:"They ____ the game last Sunday.",a:"won",options:["win","wins","won","winning"]},
-  {q:"I ____ my room every morning.",a:"clean",options:["cleans","clean","cleaned","cleaning"]}
+  {q:"Mean of 6, 8, 10, 12 is",a:"9",options:["8","9","10","11"]},
+  {q:"Median of 4, 1, 7, 3, 9 is",a:"4",options:["3","4","7","9"]},
+  {q:"Mode of 2, 5, 2, 8, 2, 10 is",a:"2",options:["5","2","8","10"]},
+  {q:"Range of 15, 7, 12, 20 is",a:"13",options:["10","13","20","7"]},
+  {q:"Mean of 14, 16, 18, 20, 22 is",a:"18",options:["16","17","18","19"]},
+  {q:"Median of 3, 6, 9, 12, 15, 18",a:"10.5",options:["9","10.5","12","13.5"]},
+  {q:"Mode of 1, 2, 2, 3, 3, 3, 4",a:"3",options:["2","3","1","No mode"]},
+  {q:"Range of 32, 18, 25, 12, 27",a:"20",options:["20","15","18","12"]},
+  {q:"Mean of 9, 11, 13, 15",a:"12",options:["11","12","13","14"]},
+  {q:"Mean of first five even numbers (2,4,6,8,10)",a:"6",options:["4","5","6","7"]},
+  {q:"Mean deviation of 4, 4, 4",a:"0",options:["0","1","2","3"]},
+  {q:"Mean deviation of 3, 5, 7",a:"2",options:["1","2","3","4"]},
+  {q:"Mean deviation of 6, 8",a:"1",options:["0","1","2","3"]},
+  {q:"Mean deviation of 2, 4, 6, 8",a:"2",options:["1.5","2","2.5","3"]},
+  {q:"Mean deviation of 10, 20, 30",a:"10",options:["5","10","15","20"]},
+  {q:"Which measure gives the middle value?",a:"Median",options:["Mean","Median","Mode","Range"]},
+  {q:"Which measure is affected the most by extreme values?",a:"Mean",options:["Mean","Median","Mode","Range"]},
+  {q:"Which gives the most frequent value?",a:"Mode",options:["Mean","Median","Mode","Range"]},
+  {q:"Range of 5, 9, 14, 20, 25",a:"20",options:["15","20","25","30"]},
+  {q:"Median of 11, 15, 19, 23, 27",a:"19",options:["15","19","23","27"]},
+  {q:"Mean of 4, 6, 10, 20",a:"10",options:["8","10","12","15"]},
+  {q:"Mode of 7, 8, 8, 9, 10, 10, 10",a:"10",options:["7","8","9","10"]},
+  {q:"Range of 45, 28, 60, 35",a:"32",options:["32","35","30","20"]},
+  {q:"Mean deviation of 1, 2, 3, 4",a:"1",options:["0.5","1","1.25","2"]},
+  {q:"Mean of 5, 15, 25, 35, 45",a:"25",options:["15","20","25","30"]}
 ];
 
 let current=0,score=0,perQuestionTimer,totalTimer,student="";
-const PER_QUESTION=25;
+const PER_QUESTION=120; // Changed from 25 to 120 seconds (2 minutes)
 let totalTime=questions.length*PER_QUESTION;
 
 const loginPage=document.getElementById('login-page');
@@ -318,13 +308,19 @@ function loadQuestion(){
 
 function startPerQuestionTimer(){
   let time=PER_QUESTION;
-  timerEl.textContent=time;
+  updatePerQuestionTimer(time);
   clearInterval(perQuestionTimer);
   perQuestionTimer=setInterval(()=>{
     time--;
-    timerEl.textContent=time;
+    updatePerQuestionTimer(time);
     if(time<=0){clearInterval(perQuestionTimer);nextQuestion();}
   },1000);
+}
+
+function updatePerQuestionTimer(time){
+  const mins=Math.floor(time/60);
+  const secs=(time%60).toString().padStart(2,'0');
+  timerEl.textContent=`${mins}:${secs}`;
 }
 
 function selectOption(opt){
@@ -353,7 +349,7 @@ document.getElementById('getCertBtn').addEventListener('click',()=>{
   certScore.textContent=`Score: ${score} / ${questions.length}`;
   certDate.textContent=`Date: ${new Date().toLocaleDateString()}`;
   serialEl.textContent=`Serial No: EFIN-${Math.floor(Math.random()*90000+10000)}`;
-  examCodeEl.textContent=`Exam Code: ENG${new Date().getFullYear()}`;
+  examCodeEl.textContent=`Exam Code: STAT${new Date().getFullYear()}`;
 });
 
 document.getElementById('downloadPdfBtn').addEventListener('click',async()=>{
